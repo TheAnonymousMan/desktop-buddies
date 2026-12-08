@@ -1,0 +1,38 @@
+# Sites Hush won't let you look at. She checks the title of the browser tab
+# you're on (only checks it: titles are never saved or sent anywhere).
+#
+#   instagram       a word anywhere in the tab's title
+#   ends: / x       the title ends like this (X shows "Home / X")
+#
+# Matching ignores upper/lower case. Lines starting with # are ignored.
+# Edits work straight away, no restart needed.
+
+instagram
+facebook
+tiktok
+reddit
+twitter
+ends: / x
+snapchat
+pinterest
+tumblr
+9gag
+ends: • threads
+ends: • threads
+
+# Uncomment (remove the #) to add these too:
+# youtube
+# twitch
+# netflix
+# linkedin
+# discord
+
+[never]
+# Tabs whose title contains any of these are left alone, so searching for
+# "instagram" or reading a news article in a search engine isn't punished.
+google search
+bing
+duckduckgo
+ecosia
+brave search
+startpage

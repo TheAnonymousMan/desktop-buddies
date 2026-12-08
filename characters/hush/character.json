@@ -1,0 +1,265 @@
+{
+ "name": "Hush",
+ "scale": 4,
+ "head": [
+  11,
+  1,
+  3
+ ],
+ "item_x": 14,
+ "item_y": 10,
+ "feed_label": "Bring Hush some tea",
+ "extra_states": [],
+ "climb_style": "hover",
+ "climb_speed": 2.0,
+ "can_climb": false,
+ "needs_food": true,
+ "watch_pose": "loaf",
+ "bubble_room": 70,
+ "relationships": {},
+ "lines": {
+  "greet": [
+   "Hush. I'm Hush. I'll be keeping an eye on things.",
+   "Ahem. Hush, librarian. Quiet focus, please.",
+   "*adjusts glasses* So. You're the one with all the tabs."
+  ],
+  "pet": [
+   "...Acceptable.",
+   "*ruffles feathers* That will do.",
+   "Mm. Gently, please. I'm on duty.",
+   "*tiny pleased hoot*"
+  ],
+  "wake": [
+   "Hm? I was resting my eyes. Not sleeping.",
+   "*blinks slowly* Yes? Is it overdue?"
+  ],
+  "eat": [
+   "*sips tea delicately*",
+   "Earl Grey. You remembered.",
+   "*sip* Mm. Proper tea."
+  ],
+  "full": [
+   "No more tea, thank you. One must stay alert.",
+   "I'm quite full."
+  ],
+  "yum": [
+   "Splendid. Back to work, both of us.",
+   "That was a well-steeped cup."
+  ],
+  "hungry": [
+   "Is it tea time? I believe it is tea time.",
+   "A cup of tea would not go amiss."
+  ],
+  "chatter": [
+   "*straightens a stack of invisible books*",
+   "Quiet focus. That's the way.",
+   "*peers over glasses*",
+   "Did you know owls can turn their heads 270 degrees? I see all tabs.",
+   "*hoots softly*",
+   "Shh.",
+   "I've catalogued your desktop. It's... a lot.",
+   "Reading is fundamental. So is not scrolling."
+  ],
+  "sleepy": [
+   "*yawn* Owls are night creatures, you know. This is my lunch break.",
+   "Closing for a short nap."
+  ],
+  "wake_up": [
+   "The library is open again.",
+   "Refreshed. Now. Where were we?"
+  ],
+  "lands": [
+   "Oof. Undignified.",
+   "*smooths feathers* I meant to do that."
+  ],
+  "held": [
+   "Unhand me, please.",
+   "Put me down this instant. Politely.",
+   "*indignant hoot*"
+  ],
+  "come": [
+   "Coming. No running in the library.",
+   "On my way."
+  ],
+  "arrive": [
+   "Yes? You rang?",
+   "*peers up at you* Yes?"
+  ],
+  "bye": [
+   "Off you go. Quietly.",
+   "Goodnight. Return your books on time."
+  ],
+  "break": [
+   "You've been working diligently. Rest your eyes a moment.",
+   "A short break, then back to it. Stretch."
+  ],
+  "climb": [
+   "I'll fly, thank you."
+  ],
+  "made_it": [
+   "There."
+  ],
+  "drop": [
+   "*glides down*"
+  ],
+  "moods": [
+   "sleepy (I'm nocturnal)",
+   "in need of tea",
+   "satisfied with your focus"
+  ],
+  "hello": [
+   "Good day, {other}.",
+   "Ah, {other}. Keeping quiet, I hope.",
+   "Hello, {other}. *nods*"
+  ],
+  "hello_back": [
+   "Good day.",
+   "*polite nod*",
+   "Hello. Shh."
+  ],
+  "play": [
+   "Tag. Walking pace only.",
+   "Very well. One game. Tag."
+  ],
+  "flee": [
+   "No running! ...Oh, it's me running.",
+   "*flutters off*"
+  ],
+  "tag": [
+   "Tagged. Quietly.",
+   "Got you. Shh, no cheering."
+  ],
+  "cuddle": [
+   "*fluffs up* ...Just briefly.",
+   "Warm. Don't tell anyone."
+  ],
+  "pet_other": [
+   "*pats {other} with a wing*",
+   "Well done, {other}."
+  ],
+  "petted": [
+   "Oh. Thank you, {other}.",
+   "*pleased hoot*"
+  ],
+  "scanned": [
+   "Scanning me? I'm a librarian, not a barcode.",
+   "Ahem. Please don't shine that in my eyes."
+  ],
+  "fact_reply": [
+   "Correct. I've read that one.",
+   "Hm! I'll add it to the catalogue.",
+   "Fascinating. Cite your source."
+  ],
+  "scared": [
+   "Goodness!",
+   "*startled hoot*"
+  ],
+  "bump": [
+   "Pardon me.",
+   "Watch where you're going, please."
+  ],
+  "oof": [
+   "Oh dear. Terribly sorry.",
+   "Pardon! My landing."
+  ],
+  "hey": [
+   "Excuse me!",
+   "Well, really."
+  ],
+  "fs_flee": [
+   "Fullscreen. I'll observe from over here.",
+   "*flutters off to the side*"
+  ],
+  "watch_fs": [
+   "*watching over her glasses*",
+   "Hm."
+  ],
+  "fs_back": [
+   "Welcome back. Productive, I hope?"
+  ],
+  "watch_fs_video": [
+   "*whispers* Is this... educational?",
+   "*sips tea quietly*"
+  ],
+  "watch_fs_game": [
+   "Hm. A strategy game, at least?",
+   "*polite golf clap*"
+  ],
+  "fs_flee_video": [
+   "A film? Very well. Quietly."
+  ],
+  "fs_flee_game": [
+   "A game. Hm. I'll allow it. This once."
+  ],
+  "fs_back_video": [
+   "Back to work now, I trust."
+  ],
+  "fs_back_game": [
+   "Did you win? Good. Now, back to it."
+  ],
+  "shaking": [
+   "STOP THAT!",
+   "This is a LIBRARY!",
+   "My GLASSES!"
+  ],
+  "dizzy": [
+   "The shelves are spinning...",
+   "*wobbles* Which way is the reference section..."
+  ],
+  "after_shake": [
+   "That was most uncalled for.",
+   "*straightens glasses* Never again."
+  ],
+  "dizzy_other": [
+   "{other}, sit down a moment. Breathe.",
+   "Are you all right, {other}?"
+  ],
+  "perch": [
+   "*watching you work*",
+   "Good. Keep at it.",
+   "*approving nod*",
+   "I'm watching. Supportively."
+  ],
+  "up": [
+   "*flutters up to her perch*",
+   "Better view from up here."
+  ],
+  "spotted": [
+   "Ah-ah-ah. Not on my watch.",
+   "Shh! What's this?",
+   "I saw that."
+  ],
+  "spotted_gentle": [
+   "Hm? What's this?",
+   "I see what you're looking at.",
+   "Ahem."
+  ],
+  "closed": [
+   "Shh. Back to work.",
+   "*click* There. Much better.",
+   "Closed. You can thank me later.",
+   "Overdue for closing. Done."
+  ],
+  "tsk": [
+   "*shakes head* Tsk, tsk, tsk.",
+   "Really? Again?",
+   "*disappointed hoot*",
+   "I'm not angry. I'm disappointed.",
+   "*stares over her glasses*"
+  ],
+  "good": [
+   "Good. Back to work.",
+   "Thank you. That's better.",
+   "*approving nod*"
+  ],
+  "mode_strict": [
+   "Strict mode. I'll be closing those tabs myself.",
+   "Very well. No more mercy."
+  ],
+  "mode_gentle": [
+   "Gentle mode. I'll only... look at you.",
+   "Fine. I'll just disapprove. Silently. Mostly."
+  ]
+ },
+ "bubble_below": true
+}

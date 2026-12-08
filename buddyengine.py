@@ -681,6 +681,8 @@ class Buddy:
         self.padx = max(12 * s, (int(260 * f) - self.sw) // 2)   # room for long bubbles
         self.padtop = int((self.ch.get("bubble_room", 64) + 28) * f)   # + room for the round bubble
         self.padbot = int(10 * f)
+        if self.ch.get("bubble_below"):        # lives up high: room to talk underneath
+            self.padbot = self.padtop
         self.W = self.sw + 2 * self.padx
         self.H = self.padtop + self.sh + self.padbot
         self.canvas.config(width=self.W, height=self.H)
@@ -1385,11 +1387,16 @@ class Buddy:
             return "blink"
         return "stand_b" if (t // 6) % 6 == 1 else "stand"
 
-    def draw_bubble(self, c, text, hx, hy):
+    def draw_bubble(self, c, text, hx, hy, below=None):
         """A round speech bubble (a pill for one line) with a curvy tail
-        pointing at the head, and a soft shadow underneath."""
+        pointing at the head, and a soft shadow underneath. below=y: draw it
+        under the buddy instead, its tail pointing up at y (for when there's
+        no room above, e.g. at the very top of the screen)."""
         ink, paper, shadow = "#2b1d14", "#ffffff", "#cfc6da"
-        tid = c.create_text(hx, hy - 22, text=text, fill=ink, anchor="s",
+        if below is not None:
+            hy = below
+        tid = c.create_text(hx, hy + 22 if below is not None else hy - 22, text=text, fill=ink,
+                            anchor="n" if below is not None else "s",
                             width=self.W - 40, justify="center", font=("Segoe UI", 9, "bold"))
         x0, y0, x1, y1 = c.bbox(tid)
         shift = max(20 - x0, 0) + min(self.W - 20 - x1, 0)    # keep it inside the window
@@ -1409,15 +1416,20 @@ class Buddy:
             return pts
 
         def tail(dx=0, dy=0):
-            pts = [tx - 9, by1 - 3, tx - 4, by1 + 6, tx + lean, hy - 5,       # a comic-style curl
-                   tx + 1, by1 + 7, tx + 7, by1 - 3]
+            if below is not None:                     # under the buddy: the tail points up
+                pts = [tx - 9, by0 + 3, tx - 4, by0 - 6, tx + lean, hy + 5,
+                       tx + 1, by0 - 7, tx + 7, by0 + 3]
+            else:
+                pts = [tx - 9, by1 - 3, tx - 4, by1 + 6, tx + lean, hy - 5,   # a comic-style curl
+                       tx + 1, by1 + 7, tx + 7, by1 - 3]
             return [v + (dx if i % 2 == 0 else dy) for i, v in enumerate(pts)]
 
         c.create_polygon(body(2, 3), fill=shadow, outline="")                   # soft shadow
         c.create_polygon(tail(2, 3), smooth=True, fill=shadow, outline="")
         c.create_polygon(tail(), smooth=True, fill=paper, outline=ink, width=2.5)
         c.create_polygon(body(), fill=paper, outline=ink, width=2.5)
-        c.create_line(tx - 7, by1, tx + 5, by1, fill=paper, width=4)            # join tail to body
+        join = by0 if below is not None else by1
+        c.create_line(tx - 7, join, tx + 5, join, fill=paper, width=4)          # join tail to body
         c.tag_raise(tid)
 
     def render(self):
@@ -1483,7 +1495,10 @@ class Buddy:
                 text = "".join(random.choice("#%&@*") if ch != " " and random.random() < 0.2
                                else ch for ch in text)
             hx, hy = self.head_pos()
-            self.draw_bubble(c, text, hx, hy)
+            below = None
+            if self.ch.get("bubble_below") and self.y - self.padtop + 40 < self.floor()[1]:
+                below = self.padtop + self.sh - int(self.lift())     # no room above: underneath
+            self.draw_bubble(c, text, hx, hy, below)
             self.bubble[1] -= 1
             if self.bubble[1] <= 0:
                 self.bubble = None
@@ -2377,6 +2392,8 @@ class App:
         m.add_command(label="Nap time", command=buddy.nap)
         m.add_command(label="How are you?", command=buddy.stats)
         for label, fn in getattr(buddy.bhv, "MENU", None) or []:     # character's own items
+            if callable(label):                    # a label can change, e.g. a switch
+                label = label(buddy)
             m.add_command(label=label, command=lambda f=fn: f(buddy))
         m.add_separator()
         add = tk.Menu(m, tearoff=0)

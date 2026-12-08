@@ -248,6 +248,8 @@ INTERACTIONS = {
 }
 
 MENU = [("Tell me a fact", tell_fact)]     # extra right-click items: fn(buddy)
+                                           # a label can be a function(buddy) too,
+                                           # for switches (see characters/hush)
 
 def setup(buddy): ...                         # once per buddy; keep notes in buddy.mem
 def on_tick(buddy, world): ...                # every frame on the ground; return True to take over
@@ -284,6 +286,8 @@ Milo's `from .fact_search import FactSearch`.
 
 - `mochi`: tsundere petting (`on_pet`), scratching the screen, sneaking up to sit by your cursor (`walk_to`), sulking after being shaken.
 - `nova`: hovering, scanning (also her friends, via `INTERACTIONS`), dancing.
+- `hush`: perches on the window you're using (floating states that follow a
+  window), and watches the browser for distracting tabs (`on_app_tick`).
 - `echo`: screen glitches (`on_tick`), getting jealous when you pet someone else (`on_event`).
 - `milo`: telling facts, plus **fact searching** in `fact_search.py`, a background download started from `on_app_start`.
 - `biscuit`: zoomies, going round every buddy for pets when you ignore him, loving being shaken.
